@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <link rel="stylesheet" type="text/css" href="websitestyle.css?v=3">
-  <title>My Work - Kevin D. Duncan</title>
+  <title>Economics Research - Kevin D. Duncan</title>
 </head>
 
 <body>
@@ -22,9 +22,9 @@
         <li class="nav-sep">/</li>
         <li><a href="./Duncan_CV.pdf">CV</a></li>
         <li class="nav-sep">/</li>
-        <li><a href="./papers.html">My Work</a></li>
+        <li><a href="./papers.html">Economics Research</a></li>
         <li class="nav-sep">/</li>
-        <li><a href="./sailing.html">Sailing Info</a></li>
+        <li><a href="./sailing.html">Sailing</a></li>
       </ul>
     </div>
 
@@ -34,9 +34,13 @@
       <h2>Working Papers</h2>
 
       <div class="paper-entry">
-        <h4>"Linear Hypothesis Tests for Fixed Effects with Serially Correlated Panels"</h4>
+        <h4>"Linear Hypothesis Tests over Fixed Effects with Serially Correlated Panels"</h4>
+        <h5>Working Paper (Updated December 2026) — Formal proofs machine-verified in Lean 4</h5>
+        <p>I develop a joint hypothesis test over fixed effects in large-<em>n</em>, small-<em>T</em> panel data models with symmetric serial correlation among individuals. This enables joint hypothesis tests over inconsistent fixed effects estimates, including both the traditional varying-intercept model and models with individual-specific slope coefficients. I establish two sets of assumptions under which feasible tests exist: stationary AR(<em>p</em>) errors, or a known group structure with shared covariates and slopes allowing a completely unconstrained error variance-covariance matrix. All main theoretical results (Theorems 4.1–4.2, Corollary 4.1, Lemmas A.1–A.7, and the underlying Hall–Heyde martingale CLT) are formally and unconditionally verified in Lean 4 (Mathlib/MetricsLib) with zero <code>sorry</code>s and zero custom axioms, alongside R Monte Carlo and empirical replication code.</p>
         <div class="paper-links">
-          <a href="./papers/duncan_fixedeffectshypothesistests.pdf" class="paper-link-btn">Working Paper (PDF)</a>
+          <a href="./papers/duncan_fixedeffectshypothesistests.pdf" class="paper-link-btn primary">Working Paper (PDF)</a>
+          <a href="https://github.com/kdduncan/fixedeffects" target="_blank" rel="noopener noreferrer" class="paper-link-btn">Code &amp; Replication (GitHub)</a>
+          <a href="https://github.com/kdduncan/fixedeffects/tree/master/lean" target="_blank" rel="noopener noreferrer" class="paper-link-btn">Lean 4 Verification</a>
         </div>
       </div>
 
@@ -44,18 +48,21 @@
 
       <div class="paper-entry">
         <h4>"Do Nudges Induce Safe Driving? Evidence from Dynamic Message Signs" with Sher Afghan Asad</h4>
+        <h5>Working Paper (Updated December 2026)</h5>
+        <p>This paper estimates the causal impact of messages displayed on Dynamic Message Signs (DMSs) adjacent to roads on the number and severity of reported road crashes. We categorize messages that encourage safe driving—such as seat belt, texting, speeding, or anti-drunk driving messages—as behavior messages, and messages providing road or weather condition updates as information messages. Using a difference-in-differences design, we establish that behavior messages reduce the number of crashes by 45 to 70 percent in the 1-mile tranche immediately following a DMS and reduce the number of vehicles involved in crashes by 24 to 28 percent, while information messages have no statistically significant effect. An ordered logit analysis shows that behavioral nudges do not alter the conditional severity distribution (property damage only vs. injury vs. fatality) once a collision occurs, and the absolute statewide reduction in raw collisions per year remains modest.</p>
         <div class="paper-links">
-          <a href="./papers/asadduncan_SafeDrivingNudges.pdf" class="paper-link-btn">Working Paper (PDF)</a>
+          <a href="./papers/asadduncan_SafeDrivingNudges.pdf" class="paper-link-btn primary">Working Paper (PDF)</a>
         </div>
       </div>
 
       <hr>
 
       <div class="paper-entry">
-        <h4>"Nonparametric Gravity" with Reesman</h4>
-        <h5>U.S. International Trade Commission (USITC) Office of Economics Working Paper</h5>
+        <h4>"Structural Gravity and Nonparametric Trade Costs" with Ward M. Reesman</h4>
+        <h5>U.S. International Trade Commission (USITC) Office of Economics Working Paper 2026-05-A, May 2026</h5>
+        <p>This paper introduces a flexible approach to estimating nonlinear trade cost effects within the structural gravity framework using generalized additive models (GAMs). Unlike standard log-linear gravity models with constant elasticities, our method allows continuous policy and geographic trade cost variables to enter the trade cost vector nonparametrically while preserving theoretical consistency. Using bilateral trade data, we document significant nonlinearities: trade is relatively inelastic at low and high levels of trade costs and more elastic in central ranges of trade cost distributions. We show how these patterns are masked under conventional specifications and discuss how state-dependent elasticities can inform general equilibrium counterfactuals for richer policy analysis.</p>
         <div class="paper-links">
-          <a href="https://www.usitc.gov/publications/332/working_papers/nonparametric_gravity_duncan_reesman.pdf" target="_blank" rel="noopener noreferrer" class="paper-link-btn">Working Paper (PDF)</a>
+          <a href="https://www.usitc.gov/publications/332/working_papers/nonparametric_gravity_duncan_reesman.pdf" target="_blank" rel="noopener noreferrer" class="paper-link-btn primary">Working Paper (PDF)</a>
         </div>
       </div>
 
@@ -66,7 +73,7 @@
         <h5><i>Journal of Real Estate Research</i>, forthcoming (Published online August 31, 2026, Pages 1–40).</h5>
         <p>During periods of financial stress, policymakers may take actions to stabilize credit conditions, but it is not always clear whether these interventions will transmit successfully into real asset markets. This study examines the U.S. Treasury's Capital Purchase Program (CPP), which provided capital injections to banks during the Great Financial Crisis, to evaluate whether this public support transmitted to commercial real estate (CRE) markets. Using county-level panel data, we define treatment as local exposure to CPP through bank participation. Outcome measures track establishment and employment dynamics. Existing studies typically evaluate CPP through lending activity or aggregate employment outcomes. Non-random program participation and differential pre-treatment trends limit the validity of standard difference-in-differences approaches. To address these concerns, we estimate causal effects using a synthetic control framework that accounts for staggered treatment timing and spatial exposure to nearby credit markets. There are limited effects from CPP exposure. Short-run impacts dissipate over time and there is little evidence of spillovers. The findings indicate that CPP funds supported balance sheet activities but did not expand credit, which constrained transmission to CRE markets. This highlights how financial stabilization priorities can, even when effective in preventing systemic distress, mute transmission into real asset markets.</p>
         <div class="paper-links">
-          <a href="http://dx.doi.org/10.1080/08965803.2026.2722483" target="_blank" rel="noopener noreferrer" class="paper-link-btn primary">Published Version (DOI)</a>
+          <a href="https://doi.org/10.1080/08965803.2026.2722483" target="_blank" rel="noopener noreferrer" class="paper-link-btn primary">Published Version (DOI)</a>
           <a href="./papers/dds-frictionsonCREdynamics.pdf" class="paper-link-btn">Working Paper (PDF)</a>
         </div>
       </div>
@@ -87,20 +94,28 @@
       <hr>
 
       <div class="paper-entry">
-        <h4>"Do State Business Climate Indicators Explain Relative Economic Growth at State Borders?" with Georgeanne M. Artz, Kevin D. Duncan, Arthur P. Hall, Peter F. Orazem</h4>
+        <h4>"Do State Business Climate Indicators Explain Relative Economic Growth at State Borders?" with Georgeanne M. Artz, Arthur P. Hall, and Peter F. Orazem</h4>
         <h5><i>Journal of Regional Science</i>, Volume 56, Issue 3, June 2016, Pages 395–419.</h5>
         <p>This study submits eleven business climate indexes to tests of their ability to predict economic performance on either side of state borders. Our results show that most business climate indexes have no ability to predict relative economic growth regardless of how growth is measured. Some are negatively correlated with relative growth. Many are better at reporting past growth than at predicting the future. In the end, the most predictive business climate index is the Grant Thornton Index which was discontinued in 1989.</p>
         <div class="paper-links">
-          <a href="http://onlinelibrary.wiley.com/doi/10.1111/jors.12261/abstract" target="_blank" rel="noopener noreferrer" class="paper-link-btn primary">Published Version</a>
+          <a href="https://doi.org/10.1111/jors.12261" target="_blank" rel="noopener noreferrer" class="paper-link-btn primary">Published Version (DOI)</a>
           <a href="./papers/bus-clim-journal-paper_final.pdf" class="paper-link-btn">Working Paper (PDF)</a>
         </div>
       </div>
+
+      <hr>
+
+      <h2>Referee Service</h2>
+      <ul>
+        <li><i>Journal of Real Estate Research</i></li>
+        <li><i>Journal of Housing Economics</i></li>
+      </ul>
 
     </div>
 
     <div id="footer">
       <ul id="menu">
-        <li><a href="mailto:kevin.duncan@fhfa.gov">Email</a></li>
+        <li><a href="mailto:kevindduncan@gmail.com">Email</a></li>
         <li class="nav-sep">/</li>
         <li><a href="https://github.com/kdduncan">GitHub</a></li>
         <li class="nav-sep">/</li>

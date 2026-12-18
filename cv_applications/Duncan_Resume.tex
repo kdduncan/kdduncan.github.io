@@ -1,50 +1,34 @@
-% LaTeX Curriculum Vitae Template
-%
-% Copyright (C) 2004-2009 Jason Blevins <jrblevin@sdf.lonestar.org>
-% http://jblevins.org/projects/cv-template/
-%
-% You may use use this document as a template to create your own CV
-% and you may redistribute the source code freely. No attribution is
-% required in any resulting documents. I do ask that you please leave
-% this notice and the above URL in the source code if you choose to
-% redistribute this file.
+% LaTeX Resume Template
+% Based on Jason Blevins' CV Template (http://jblevins.org/projects/cv-template/)
 
-\documentclass[letterpaper]{article}
+\documentclass[letterpaper,10pt]{article}
 
 \usepackage{hyperref}
 \usepackage{geometry}
-
-\usepackage{enumitem} % itemize seperation
-% Comment the following lines to use the default Computer Modern font
-% instead of the Palatino font provided by the mathpazo package.
-% Remove the 'osf' bit if you don't like the old style figures.
+\usepackage{amsmath}
+\usepackage{enumitem}
 \usepackage[T1]{fontenc}
 \usepackage[sc,osf]{mathpazo}
 
-% Set your name here
 \def\name{Kevin D. Duncan}
 
-% Replace this with a link to your CV if you like, or set it empty
-% (as in \def\footerlink{}) to remove the link in the footer:
-\def\footerlink{http://jblevins.org/projects/cv-template/}
-
-% The following metadata will show up in the PDF properties
 \hypersetup{
   colorlinks = true,
   urlcolor = black,
+  linkcolor = black,
   pdfauthor = {\name},
-  pdfkeywords = {economics, statistics},
-  pdftitle = {\name: Curriculum Vitae},
-  pdfsubject = {Curriculum Vitae},
+  pdfkeywords = {economics, econometrics, credit risk, mortgage finance, Lean 4},
+  pdftitle = {\name: Resume},
+  pdfsubject = {Resume},
   pdfpagemode = UseNone
 }
 
 \geometry{
-  body={6.5in, 8.5in},
-  left=1.0in,
-  top=1.25in
+  left=0.75in,
+  right=0.75in,
+  top=0.7in,
+  bottom=0.7in
 }
-
 
 % Customize page headers
 \pagestyle{myheadings}
@@ -53,194 +37,119 @@
 
 % Custom section fonts
 \usepackage{sectsty}
-\sectionfont{\sffamily\mdseries\Large}
-\subsectionfont{\sffamily\mdseries\itshape\large}
-
-\usepackage{enumitem}
+\sectionfont{\sffamily\mdseries\large}
+\subsectionfont{\sffamily\mdseries\itshape\normalsize}
 
 \usepackage{titlesec}
 \titleformat{\section}
-  {\normalfont\Large\bfseries}{\thesection}{1em}{}[{\titlerule[0.8pt]}]
+  {\normalfont\large\bfseries}{\thesection}{1em}{}[{\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
 
-% Other possible font commands include:
-% \ttfamily for teletype,
-% \sffamily for sans serif,
-% \bfseries for bold,
-% \scshape for small caps,
-% \normalsize, \large, \Large, \LARGE sizes.
-
-% Don't indent paragraphs.
 \setlength\parindent{0em}
-
-% Make lists without bullets
-%\renewenvironment{itemize}{
-%  \begin{list}{}{
-%    \setlength{\leftmargin}{0em}
-%  }
-%}{
-%  \end{list}
-%}
-
-\newcommand{\degree}[3]{#1,\ #2\quad#3\par}
-
-\setlist[itemize]{leftmargin=*}
+\setlist[itemize]{leftmargin=1.3em, itemsep=2pt, parsep=0pt, topsep=3pt}
 
 \begin{document}
 
-% Place name at left
-{\huge \name}
-
-% Alternatively, print name centered and bold:
-%\centerline{\huge \bf \name}
-
-%\vspace{0.25in}
-
-\begin{minipage}{0.45\linewidth}
-  \href{http://www.unc.edu/}{Iowa State University} \\
-  Department of Economics \\
-  Heady Hall \\
-  Ames IA, 50014
-\end{minipage}
-\begin{minipage}{0.45\linewidth}
-  \begin{tabular}{ll}
-    Office & 80A Heady Hall \\
+% Header
+\noindent
+\begin{minipage}[t]{0.46\textwidth}
+  \vspace{0pt}
+  {\huge \name}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.52\textwidth}
+  \vspace{0pt}
+  \raggedleft
+  \begin{tabular}{@{}ll@{}}
     Phone: & (978) 390-3459 \\
-    Email: & \href{mailto:kdduncan@iastate.edu}{\tt kdduncan@iastate.edu} \\
-    Homepage: & \href{kdduncan.github.io/}{\tt kdduncan.github.io/} \\
-    Last updated: & \today \\
+    Email: & \href{mailto:kevindduncan@gmail.com}{\tt kevindduncan@gmail.com} \\
+    Homepage: & \href{https://kdduncan.github.io}{\tt kdduncan.github.io} \\
+    GitHub: & \href{https://github.com/kdduncan}{\tt github.com/kdduncan} \\
   \end{tabular}
 \end{minipage}
 
+\vspace{0.08in}
 
 \section*{Education}
 
-\begin{tabular}{@{}llll}
-  (Expected) 2013-May 2020  & Ph.D. &Economics &Iowa State University \\
-    2012-2015 &M.S. &Economics &Iowa State University \\
-  2011 & B.S. &Economics \& Public Policy &The George Washington University
+\begin{tabular}{@{}p{0.5in}p{0.55in}p{2.25in}p{3.1in}@{}}
+  2020 & Ph.D. & Economics & Iowa State University \\
+  2015 & M.Sc. & Economics & Iowa State University \\
+  2011 & B.Sc. & Economics \& Political Science & The George Washington University \\
 \end{tabular}
 
-\section*{Experience}
+\section*{Professional Experience}
 
-August 2012-Present: Graduate Student, Iowa State University, Ames, IA 50014 \\
-\begin{itemize}[noitemsep]
-\item Performed research in urban and regional economics along with econometric methods for causal inference and panel data
-\item Carried out economic analysis of the Capital Purchase Program of county level firm entry, firm exit, employment expansion, and employment contraction
-\item Planned and synthesized FFIEC Call Report data into useable data products for future projects in regional economics, determined broader data processing and analysis needs for projection completion
-\item  Developed novel econometric techniques for joint hypothesis testing over additive fixed effects and individual varying slope coefficients
-\item Estimated the impact of state tax policy on firm entry along state borders 
-\item Published paper with co-authors on whether or not state business climate indices predicted future economic growth, including aiding with multiple revision requests
-\item Presented multiple papers at regional economic conferences
-\item Set up student seminar series and summer reading groups for professors and fellow graduate students
-\item Provided peer comments to students conducting survey work to ensure surveys identified relevant economic effects
-\end{itemize}
-January - May 2018: Adjunct Instructor, Des Moines Area Community College, Ankeny IA \\
-\begin{itemize}[noitemsep]
-\item Hours per week: 20
-\item Salary: \$2700 per class
-\item Lead instructor for 2 sections Introductory Microeconomics
-\item Developed syllabi and teaching materials, prepared and presented lectures, recitation section, and supplementary learning time for low performing students
-\item Sought out peer and student feedback and evaluations, changing teaching methods to maximize student outcomes
-\end{itemize}
-August 2012- August 2015, Teaching Assistant, Iowa State University, Ames IA 50014\\
-\begin{itemize}[noitemsep]
-\item Hours per week: 20 
-\item Salary: \$22000 per year
-\item 3 years Introductory Microeconomics, 2 years Introductory Macroeconomics
-\item Lead TA for Economics of Discrimination, including stand alone lectures on sorting and market based segregation
-\end{itemize}
-2010-2011, Tutor, The George Washington University, Washington DC
-
-\section*{Research}
-
-\subsection*{Journal Articles}
-
+\textbf{Senior Examiner}, Federal Housing Finance Agency (FHFA) \hfill \textit{Aug.\ 2025 -- Present} \\
+\textit{Office of Fannie Mae Examination, Division of Enterprise Regulation}
 \begin{itemize}
-\item ``Do State Business Climate Indicators Explain Relative Economic Growth at State Borders?'' \textit{with Georgeanne Artz, Peter Orazem, and Arthur Hall}, Journal of Regional Science, Vol. 56, No. 3, 2016, pp. 395-419
+\item Lead supervisory examination activities and quantitative risk reviews for Fannie Mae across mortgage credit risk, collateral valuation, and model risk management.
+\item Evaluate model governance, technical methodology, and risk controls, communicating examination findings to senior agency and enterprise leadership.
 \end{itemize}
 
-\subsection*{Working Papers}
-
+\vspace{4pt}
+\textbf{Senior Economist}, Federal Housing Finance Agency (FHFA) \hfill \textit{Jan.\ 2025 -- Aug.\ 2025} \\
+\textit{Analysis Branch, Division of Research and Statistics}
 \begin{itemize}
-\item ``The Capital Purchase Program's Effect on Firm Entry over the Business Cycle'' [Job Market Paper]
-\item ``Linear Hypothesis Tests over Fixed Effects with Serially Correlated Panels''
-\item ``Impact of Taxes on Firm Location Along State Borders,'' \textit{with Georgeanne Artz and Peter Orazem}
+\item Conducted applied econometric and policy research on housing and mortgage finance markets following selection for an FHFA Division of Research and Statistics Research Development Detail.
 \end{itemize}
 
-\section*{Awards \& Honors}
-
+\vspace{4pt}
+\textbf{Senior Economist}, Federal Housing Finance Agency (FHFA) \hfill \textit{July 2021 -- Dec.\ 2024} \\
+\textit{Collateral \& Credit Risk Modeling Branch, Office of Credit Risk, Division of Banking Regulation}
 \begin{itemize}
-  \item Fall 2010, Omicron Delta Epsilon, International Economics Honor Society
+\item Led examination of FHLBank collateral and securities valuation and haircut models, unsecured counterparty models, and member credit risk models, including credit union, bank, and insurance company probability-of-default models.
+\item Issued technical findings to strengthen FHLBank credit and collateral models, model risk management, and policies and procedures.
+\item Conducted research into Value-at-Risk (VaR) estimation techniques; authored technical report on time-series and panel-data VaR estimation with simulation code in R, evaluating PolyPaths portfolio simulations under market-risk and HPI shocks against reduced-form VaR estimates.
+\item Spearheaded the overhaul of a quarterly member credit report integrating SQL and Stata workflows.
+\item Developed Bayesian state-space methods in Stan to estimate Value-at-Risk and Expected Shortfall.
 \end{itemize}
 
-\section*{Grants \& Fellowships}
-
-
+\vspace{4pt}
+\textbf{Economist}, Federal Housing Finance Agency (FHFA) \hfill \textit{July 2020 -- July 2021} \\
+\textit{Collateral \& Credit Risk Modeling Branch, Office of Credit Risk, Division of Banking Regulation}
 \begin{itemize}
-\item 2015 Wayne W. Gross Graduate Fellowship
-\item 2015 \textit{with Zhylyevskyy, Oleksandr; Jorgensen, Christopher; Long, Michael}, ''Graduate Student Server Upgrades in Heady Hall,'' Iowa State University College of Liberal Arts and Sciences Computation Advisory Committee Grant (\$25,908.92)
-\end{itemize}
-\section*{Conference Presentations}
-
-
-\begin{itemize}
-\item Midwest Economics Association (2019)
-\item Midwest Economics Association (2016)
-\item Southern Economics Association (2015), Missouri Valley Economics Association (2015)
-\item Midwest Economics Association (2014)
+\item Supported supervisory examinations and quantitative evaluations of FHLBank collateral, counterparty, and member credit risk models.
 \end{itemize}
 
-\section*{University and Department Service}
+\section*{Technical Skills}
 
-\begin{itemize}
-\item 2016- 2017 Economics Graduate Student Association Treasurer
-\item 2015- 2017 Graduate Student Seminar Coordinator
-\begin{itemize}
-\item Arranged and implemented a weekly graduate student seminar
-\item Provided space for graduate students to present work in low stress casual environments
-  \end{itemize}
-\item 2015- 2016 ISU Graduate College Peer Mentor
-\begin{itemize}
-\item Provided monthly time to meet with new graduate student from an underrepresented group
-\end{itemize}
-\item 2014- 2016 Economics Department Computer Committee
+\begin{itemize}[leftmargin=0em, label={}]
+\item \textbf{Programming \& Verification:} R, Stata, SQL, Stan, Lean 4 (Mathlib / MetricsLib), \LaTeX, Git
+\item \textbf{Quantitative \& Domain:} Panel \& Causal Econometrics, Synthetic Control, Difference-in-Differences, Generalized Additive Models (GAMs), Bayesian State-Space \& VaR Modeling, Credit \& Collateral Risk Modeling, PolyPaths, GSE \& Mortgage Supervision
 \end{itemize}
 
-\section*{References}
-\begin{minipage}{0.45\linewidth}
- Helle Bunzel (Primary Advisor) \\
-    Associate Professor\\
-    Department of Economics\\
-    Iowa State University\\
-    Ames, IA 50011\\
-    (515) 294-6163\\
-    hbunzel@iastate.edu
-\end{minipage}
-\begin{minipage}{0.45\linewidth}
-Peter Orazem\\
-    University Professor of Economics\\
-    Department of Economics\\
-    Iowa State University\\
-    Ames, IA 50011\\
-    (515) 294-8656\\
-    pfo@iastate.edu
-\end{minipage}
+\section*{Certifications \& Additional Training}
 
-\bigskip
+\begin{itemize}[leftmargin=0em, label={}]
+\item Accredited Mortgage Professional (AMP), Mortgage Bankers Association (2026)
+\item Financial Analysis of Insurance Companies, New York Institute of Finance (2021)
+\end{itemize}
 
-\begin{minipage}{0.45\linewidth}
-Ot\'avio Bartalotti\\
-    Assistant Professor of Economics\\
-    Department of Economics\\
-    Iowa State University\\
-    Ames, IA 50011\\
-    (515) 294-1085 \\
-    bartalot@iastate.edu
+\section*{Selected Research \& Open-Source Projects}
 
-\end{minipage}
-\bigskip
+\subsection*{Peer-Reviewed Journal Articles}
+\begin{itemize}[leftmargin=0em, label={}]
+\item ``The Impact of Federal Policy Implementation Frictions on Commercial Real Estate Market Dynamics'' \textit{with William M. Doerner and Michael J. Seiler}, \textit{Journal of Real Estate Research}, forthcoming (Published online Aug.\ 2026, pp.\ 1--40). \href{https://doi.org/10.1080/08965803.2026.2722483}{DOI}
+\item ``How Relative Marginal Tax Rates Affect Establishment Entry at State Borders'' \textit{with Yulong Chen, Liyuan Ma, and Peter Orazem}, \textit{Small Business Economics}, Vol.\ 60, Issue 3, 2023, pp.\ 1081--1103.
+\item ``Do State Business Climate Indicators Explain Relative Economic Growth at State Borders?'' \textit{with Georgeanne Artz, Arthur Hall, and Peter Orazem}, \textit{Journal of Regional Science}, Vol.\ 56, No.\ 3, 2016, pp.\ 395--419.
+\end{itemize}
 
+\subsection*{Working Papers \& Formal Verification}
+\begin{itemize}[leftmargin=0em, label={}]
+\item ``Linear Hypothesis Tests over Fixed Effects with Serially Correlated Panels'' (Updated Dec.\ 2026). Public repository (\href{https://github.com/kdduncan/fixedeffects}{\tt github.com/kdduncan/fixedeffects}) featuring R Monte Carlo/empirical replication code and \textbf{complete Lean 4 formal verification} (11 files, 8,400+ lines on Mathlib/MetricsLib; unconditional machine-checked proofs of Theorems 4.1--4.2, Corollary 4.1, Lemmas A.1--A.7, and the Hall--Heyde martingale CLT with 0 \texttt{sorry}s and 0 custom axioms).
+\item ``Do Nudges Induce Safe Driving? Evidence from Dynamic Message Signs'' \textit{with Sher Afghan Asad} (Updated Dec.\ 2026).
+\item ``Structural Gravity and Nonparametric Trade Costs'' \textit{with Ward M. Reesman}, U.S. International Trade Commission Office of Economics Working Paper 2026-05-A, May 2026.
+\end{itemize}
 
+\section*{Professional Service, Honors, \& Teaching}
 
+\begin{itemize}[leftmargin=0em, label={}]
+\item \textbf{Referee Service:} \textit{Journal of Real Estate Research}, \textit{Journal of Housing Economics}
+\item \textbf{Honors \& Grants:} FHFA Research Development Detail; Wayne W. Gross Graduate Fellowship (2015); ISU LAS Computation Advisory Committee Grant (\$25,908.92, co-PI, 2015); Omicron Delta Epsilon (2010)
+\item \textbf{Selected Presentations:} Urban Economics Association (2022), ITEA (2021), NARSC / FHFA / U.S. Census Bureau CES (2020), Midwest Economics Association (2014, 2016, 2019), Southern Economics Association (2015)
+\item \textbf{Teaching:} Adjunct Instructor, Des Moines Area Community College (2018); Teaching Assistant, Iowa State University (2013--2015)
+\end{itemize}
 
 \end{document}
