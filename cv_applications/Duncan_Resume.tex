@@ -1,155 +1,229 @@
-% LaTeX Resume Template
-% Based on Jason Blevins' CV Template (http://jblevins.org/projects/cv-template/)
+% Modern ATS-Verified Resume (Single Source of Truth)
+% Compile with Tectonic / XeLaTeX:
+%   Finance / Risk / Quant (default):  tectonic Duncan_Resume.tex
+%   Quantitative / Data / Tech focus:  tectonic Duncan_Resume_AI.tex
 
 \documentclass[letterpaper,10pt]{article}
 
-\usepackage{hyperref}
+\newif\iftechfocus
+\ifdefined\techfocusmode
+  \techfocustrue
+\else
+  \techfocusfalse
+\fi
+
+\usepackage{fontspec}
 \usepackage{geometry}
-\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage[T1]{fontenc}
-\usepackage[sc,osf]{mathpazo}
+\usepackage[none]{hyphenat}
+\usepackage{hyperref}
 
-\def\name{Kevin D. Duncan}
+% OpenType Palatino (TeX Gyre Pagella): preserves classic Palatino aesthetic
+% while eliminating Type 1 encoding and fi/fl ligatures for clean ATS parsing
+\setmainfont{texgyrepagella-regular}[
+  Path = /usr/share/texmf/fonts/opentype/public/tex-gyre/,
+  Extension = .otf,
+  Ligatures = {NoCommon, NoDiscretionary, NoRare},
+  Numbers = Lining,
+  BoldFont = texgyrepagella-bold,
+  ItalicFont = texgyrepagella-italic,
+  BoldItalicFont = texgyrepagella-bolditalic
+]
 
+% Classic monochrome palette (matching original CV/Resume style)
+\definecolor{ink}{HTML}{111111}
+\definecolor{muted}{HTML}{333333}
+
+\color{ink}
+
+\iftechfocus
+\geometry{
+  left=0.72in,
+  right=0.72in,
+  top=0.58in,
+  bottom=0.58in
+}
+\else
+\geometry{
+  left=0.72in,
+  right=0.72in,
+  top=0.62in,
+  bottom=0.62in
+}
+\fi
+
+% Prevent hyphenation across line breaks so ATS parsers never split keywords
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Classic italicized running page header on page 2+
+\pagestyle{myheadings}
+\markright{\textit{Kevin D. Duncan}}
+\thispagestyle{empty}
+
+% PDF metadata for ATS & scrapers
 \hypersetup{
   colorlinks = true,
   urlcolor = black,
   linkcolor = black,
-  pdfauthor = {\name},
-  pdfkeywords = {economics, econometrics, credit risk, mortgage finance, Lean 4},
-  pdftitle = {\name: Resume},
+  pdfauthor = {Kevin D. Duncan},
+  pdftitle = {\iftechfocus Kevin D. Duncan - Quantitative Researcher and Data Automation Resume\else Kevin D. Duncan - Senior Examiner and Economist Resume\fi},
   pdfsubject = {Resume},
+  pdfkeywords = {Kevin Duncan, PhD Economics, Senior Examiner, Senior Economist, Federal Housing Finance Agency, FHFA, Fannie Mae, FHLBank, Government-Sponsored Enterprises, GSE, Credit Risk Modeling, Mortgage Prepayment Modeling, Competing-Risks Hazard Modeling, Collateral Risk, Model Risk Management, MRM, Accredited Mortgage Professional, AMP, Value-at-Risk, VaR, Expected Shortfall, Transformer Sequence Modeling, Econometrics, Panel Data, Bayesian, Stan, Python, R, SQL, Stata, Data Automation, AI Tooling, PolyPaths, Real Estate, Housing Finance},
   pdfpagemode = UseNone
 }
 
-\geometry{
-  left=0.75in,
-  right=0.75in,
-  top=0.7in,
-  bottom=0.7in
+% Classic Jason Blevins section headings: Title Case bold Palatino + full-width rule
+\titleformat{\section}
+  {\normalfont\large\bfseries}
+  {}
+  {0pt}
+  {}
+  [{\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+
+% Bullet list styling (raggedright prevents stretched spaces when hyphenation is off)
+\setlist[itemize]{
+  leftmargin=1.25em,
+  itemsep=1.8pt,
+  parsep=0pt,
+  topsep=2pt,
+  partopsep=0pt
 }
 
-% Customize page headers
-\pagestyle{myheadings}
-\markright{\name}
-\thispagestyle{empty}
+% Linear role header macro (single-column, ATS-safe)
+\newcommand{\roleheader}[4]{%
+  \vspace{4.5pt}%
+  \textbf{#1}, #2 \hfill {\small #3}\par
+  \vspace{1pt}%
+  {\small\textit{#4}}\par
+}
 
-% Custom section fonts
-\usepackage{sectsty}
-\sectionfont{\sffamily\mdseries\large}
-\subsectionfont{\sffamily\mdseries\itshape\normalsize}
+% Reusable blocks so both Finance/Risk and Quantitative/Tech variants stay in sync
+\newcommand{\SectionExperience}{%
+\section*{Professional Experience}
 
-\usepackage{titlesec}
-\titleformat{\section}
-  {\normalfont\large\bfseries}{\thesection}{1em}{}[{\titlerule[0.8pt]}]
-\titlespacing*{\section}{0pt}{10pt}{5pt}
-\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\roleheader{Senior Examiner}{Federal Housing Finance Agency (FHFA)}{Aug 2025 -- Present}{Office of Fannie Mae Examination, Division of Enterprise Regulation \textbar\ Washington, DC}
+\begin{itemize}\raggedright
+\item Lead supervisory examination activities and quantitative risk reviews for Fannie Mae covering mortgage credit risk, collateral valuation, and Model Risk Management (MRM).
+\item Evaluate statistical model methodology, governance controls, and validation documentation across Government-Sponsored Enterprise (GSE) credit risk frameworks, delivering actionable findings to senior agency and enterprise leadership.
+\item Apply Accredited Mortgage Professional (AMP) domain training and econometric expertise to assess credit, pricing, and collateral valuation assumptions under stressed housing scenarios.
+\end{itemize}
 
-\setlength\parindent{0em}
-\setlist[itemize]{leftmargin=1.3em, itemsep=2pt, parsep=0pt, topsep=3pt}
+\roleheader{Senior Economist}{Federal Housing Finance Agency (FHFA)}{Jan 2025 -- Aug 2025}{Analysis Branch, Division of Research and Statistics \textbar\ Washington, DC}
+\begin{itemize}\raggedright
+\item Conducted applied econometric and policy research on housing finance, mortgage markets, and commercial real estate dynamics following selection for the FHFA Division of Research and Statistics Research Development Detail.
+\item Built reproducible quantitative analysis pipelines in R, Python, and SQL to evaluate market-level credit transmission and policy impacts for internal research and agency decision-making.
+\end{itemize}
+
+\roleheader{Senior Economist}{Federal Housing Finance Agency (FHFA)}{Jul 2021 -- Dec 2024}{Collateral and Credit Risk Modeling Branch, Office of Credit Risk, Division of Banking Regulation \textbar\ Washington, DC}
+\begin{itemize}\raggedright
+\item Led technical examinations of Federal Home Loan Bank (FHLBank) collateral and securities valuation and haircut models, unsecured counterparty models, and member credit risk models, including bank, credit union, and insurance company Probability of Default (PD) models.
+\item Issued formal supervisory and technical findings to strengthen FHLBank credit and collateral modeling methodologies, MRM governance, and institutional policies and procedures.
+\item Authored technical research on time-series and panel-data Value-at-Risk (VaR) estimation with simulation code in R, benchmarking PolyPaths portfolio simulations under market-risk and House Price Index (HPI) shocks against reduced-form VaR models.
+\item Spearheaded the end-to-end redesign of a quarterly member credit monitoring report by integrating automated SQL and Stata data workflows.
+\item Developed Bayesian state-space models in Stan to jointly estimate Value-at-Risk (VaR) and Expected Shortfall (ES) across mixed-frequency risk series.
+\end{itemize}
+
+\roleheader{Economist}{Federal Housing Finance Agency (FHFA)}{Jul 2020 -- Jul 2021}{Collateral and Credit Risk Modeling Branch, Office of Credit Risk, Division of Banking Regulation \textbar\ Washington, DC}
+\begin{itemize}\raggedright
+\item Supported supervisory examinations and quantitative validation of FHLBank collateral, counterparty, and member credit risk models across member depository and insurance portfolios.
+\end{itemize}
+}
+
+\newcommand{\SectionProjects}{%
+\section*{Selected Quantitative Modeling \& Data Automation Projects}
+
+\textbf{Transformer-Based Mortgage Credit \& Prepayment Modeling Tooling}\par
+\begin{itemize}\raggedright
+\item Architected transformer-based sequence modeling tooling for loan-level mortgage prepayment and credit performance, capturing path-dependent payment histories, refinancing incentive nonlinearities (S-curve and burnout dynamics), and interest-rate/macroeconomic conditioning across competing risks (prepayment, delinquency, and default).
+\item Benchmarked multi-horizon transition probability forecasts and out-of-time calibration against traditional reduced-form competing-risks hazard specifications, focusing on stress-scenario stability under rate and HPI shocks and Model Risk Management (MRM) auditability.
+\end{itemize}
+
+\vspace{3pt}
+\textbf{Automated Data, Macroeconometric, \& AI Tooling Pipelines} \textbar\ {\small\href{https://github.com/kdduncan}{github.com/kdduncan}}\par
+\begin{itemize}\raggedright
+\item Engineered automated Python and R research pipelines for scraping, parsing, and analyzing economic datasets, including FRED API macroeconomic feeds, Bayesian Sign-Restricted Structural Vector Autoregressions (SVARs), and automated LaTeX table and manuscript generation.
+\item Built local Large Language Model (LLM) extraction prototypes in Python (Ollama / Llama 3.1) converting unstructured macroeconomic queries into structured CSV datasets with rolling conversation memory, alongside Python Discord analytics bots (\href{https://github.com/kdduncan/joe_bot}{github.com/kdduncan/joe\_bot}).
+\end{itemize}
+}
+
+\newcommand{\SectionSkills}{%
+\section*{Technical Skills}
+\begin{itemize}[leftmargin=0pt, label={}]\raggedright
+\iftechfocus
+\item \textbf{Languages:} Python, R, SQL, Stata, Stan, JavaScript, LaTeX, Git
+\item \textbf{AI Tooling, Sequence Modeling, \& Automation:} Transformer Sequence Modeling for Credit/Prepayment Dynamics, Automated Python/R/SQL Research \& Reporting Pipelines, AI-Assisted Code \& Workflow Automation, Local LLM Structured Data Extraction (Ollama / Llama), Web Scraping \& API Integration (FRED)
+\item \textbf{Quantitative, Econometrics, \& Risk:} Mortgage Prepayment \& Competing-Risks Hazard Modeling, Credit \& Collateral Risk Modeling, Model Risk Management (MRM), Panel \& Causal Inference (Synthetic Control, Difference-in-Differences, Generalized Additive Models (GAMs)), Bayesian State-Space \& Sign-Restricted SVARs, Value-at-Risk (VaR) \& Expected Shortfall (ES), PolyPaths, GSE \& Mortgage Finance Supervision
+\else
+\item \textbf{Quantitative, Risk, \& Finance:} Credit, Collateral, \& Mortgage Prepayment Modeling, Competing-Risks Hazard Modeling, Model Risk Management (MRM), Value-at-Risk (VaR) \& Expected Shortfall (ES), Probability of Default (PD) Validation, Panel \& Causal Econometrics (Synthetic Control, Difference-in-Differences, Generalized Additive Models (GAMs)), Bayesian State-Space \& Sign-Restricted SVARs, PolyPaths, GSE \& Mortgage Finance Supervision
+\item \textbf{Languages:} Python, R, SQL, Stata, Stan, JavaScript, LaTeX, Git
+\item \textbf{AI Tooling \& Data Automation:} Transformer Sequence Modeling for Loan-Level Risk, Automated SQL/Stata/Python/R Reporting \& Research Pipelines, AI-Assisted Code \& Data Workflow Automation, Local LLM Structured Data Extraction (Ollama), API Integration (FRED)
+\fi
+\end{itemize}
+}
+
+\newcommand{\SectionCredsEd}{%
+\section*{Education \& Certifications}
+\begin{itemize}[leftmargin=0pt, label={}]\raggedright
+\item \textbf{Ph.D. in Economics}, Iowa State University \textbar\ {\small\color{muted} Ames, IA \textbar\ 2020}
+\item \textbf{M.Sc. in Economics}, Iowa State University \textbar\ {\small\color{muted} Ames, IA \textbar\ 2015}
+\item \textbf{B.Sc. in Economics and Political Science}, The George Washington University \textbar\ {\small\color{muted} Washington, DC \textbar\ 2011}
+\item \textbf{Accredited Mortgage Professional (AMP)}, Mortgage Bankers Association \textbar\ {\small\color{muted} 2026}
+\item \textbf{Financial Analysis of Insurance Companies}, New York Institute of Finance \textbar\ {\small\color{muted} 2021}
+\end{itemize}
+}
+
+\newcommand{\SectionResearchService}{%
+\section*{Selected Publications, Working Papers, \& Professional Service}
+\begin{itemize}\raggedright
+\item \textbf{The Impact of Federal Policy Implementation Frictions on Commercial Real Estate Market Dynamics} (with William M.\ Doerner and Michael J.\ Seiler), \textit{Journal of Real Estate Research}, August 2026.
+\item \textbf{How Relative Marginal Tax Rates Affect Establishment Entry at State Borders} (with Yulong Chen, Liyuan Ma, and Peter Orazem), \textit{Small Business Economics}, March 2023.
+\item \textbf{Do State Business Climate Indicators Explain Relative Economic Growth at State Borders?} (with Georgeanne M.\ Artz, Arthur P.\ Hall, and Peter F.\ Orazem), \textit{Journal of Regional Science}, June 2016.
+\item \textbf{Working Papers (2026):} ``Linear Hypothesis Tests over Fixed Effects with Serially Correlated Panels'' (Dec 2026; replication code and Lean verification at \href{https://github.com/kdduncan/fixedeffects}{github.com/kdduncan/fixedeffects}); ``Do Nudges Induce Safe Driving? Evidence from Dynamic Message Signs'' (with Sher Afghan Asad, Dec 2026); ``Structural Gravity and Nonparametric Trade Costs'' (with Ward M.\ Reesman, USITC Office of Economics Working Paper 2026-05-A, May 2026). Full drafts at \href{https://kdduncan.github.io/papers.html}{kdduncan.github.io/papers.html}.
+\item \textbf{Referee Service:} \textit{Journal of Real Estate Research}, \textit{Journal of Housing Economics}.
+\item \textbf{Honors, Presentations, \& Teaching:} FHFA Research Development Detail; Wayne W.\ Gross Graduate Fellowship (2015); ISU Computation Advisory Committee Grant (\$25,909, co-PI); Presentations at UEA (2022), ITEA (2021), NARSC / FHFA / U.S.\ Census Bureau CES (2020), and MEA; Adjunct Instructor, Des Moines Area Community College (2018); Teaching Assistant, Iowa State University (2013--2015).
+\end{itemize}
+}
 
 \begin{document}
 
-% Header
-\noindent
-\begin{minipage}[t]{0.46\textwidth}
-  \vspace{0pt}
-  {\huge \name}
-\end{minipage}%
-\hfill
-\begin{minipage}[t]{0.52\textwidth}
-  \vspace{0pt}
-  \raggedleft
-  \begin{tabular}{@{}ll@{}}
-    Phone: & (978) 390-3459 \\
-    Email: & \href{mailto:kevindduncan@gmail.com}{\tt kevindduncan@gmail.com} \\
-    Homepage: & \href{https://kdduncan.github.io}{\tt kdduncan.github.io} \\
-    GitHub: & \href{https://github.com/kdduncan}{\tt github.com/kdduncan} \\
-  \end{tabular}
-\end{minipage}
-
-\vspace{0.08in}
-
-\section*{Education}
-
-\begin{tabular}{@{}p{0.5in}p{0.55in}p{2.25in}p{3.1in}@{}}
-  2020 & Ph.D. & Economics & Iowa State University \\
-  2015 & M.Sc. & Economics & Iowa State University \\
-  2011 & B.Sc. & Economics \& Political Science & The George Washington University \\
-\end{tabular}
-
-\section*{Professional Experience}
-
-\textbf{Senior Examiner}, Federal Housing Finance Agency (FHFA) \hfill \textit{Aug.\ 2025 -- Present} \\
-\textit{Office of Fannie Mae Examination, Division of Enterprise Regulation}
-\begin{itemize}
-\item Lead supervisory examination activities and quantitative risk reviews for Fannie Mae across mortgage credit risk, collateral valuation, and model risk management.
-\item Evaluate model governance, technical methodology, and risk controls, communicating examination findings to senior agency and enterprise leadership.
-\end{itemize}
-
+% Single-column, linear ATS-safe header in classic Palatino style
+{\huge Kevin D. Duncan}\par
 \vspace{4pt}
-\textbf{Senior Economist}, Federal Housing Finance Agency (FHFA) \hfill \textit{Jan.\ 2025 -- Aug.\ 2025} \\
-\textit{Analysis Branch, Division of Research and Statistics}
-\begin{itemize}
-\item Conducted applied econometric and policy research on housing and mortgage finance markets following selection for an FHFA Division of Research and Statistics Research Development Detail.
-\end{itemize}
+{\small\color{muted}
+Washington, DC \textbar\ (978) 390-3459 \textbar\ \href{mailto:kevindduncan@gmail.com}{kevindduncan@gmail.com} \textbar\ \href{https://kdduncan.github.io}{kdduncan.github.io} \textbar\ \href{https://github.com/kdduncan}{github.com/kdduncan}
+}\par
+\vspace{2pt}
 
-\vspace{4pt}
-\textbf{Senior Economist}, Federal Housing Finance Agency (FHFA) \hfill \textit{July 2021 -- Dec.\ 2024} \\
-\textit{Collateral \& Credit Risk Modeling Branch, Office of Credit Risk, Division of Banking Regulation}
-\begin{itemize}
-\item Led examination of FHLBank collateral and securities valuation and haircut models, unsecured counterparty models, and member credit risk models, including credit union, bank, and insurance company probability-of-default models.
-\item Issued technical findings to strengthen FHLBank credit and collateral models, model risk management, and policies and procedures.
-\item Conducted research into Value-at-Risk (VaR) estimation techniques; authored technical report on time-series and panel-data VaR estimation with simulation code in R, evaluating PolyPaths portfolio simulations under market-risk and HPI shocks against reduced-form VaR estimates.
-\item Spearheaded the overhaul of a quarterly member credit report integrating SQL and Stata workflows.
-\item Developed Bayesian state-space methods in Stan to estimate Value-at-Risk and Expected Shortfall.
-\end{itemize}
+\section*{Summary}
+\raggedright
+\iftechfocus
+Ph.D.\ Economist, Quantitative Researcher, and Senior Examiner at the Federal Housing Finance Agency (FHFA) combining applied econometrics, Bayesian risk modeling, and automated Python/R/SQL data and AI tooling pipelines. Experienced evaluating high-stakes credit and collateral risk models across Government-Sponsored Enterprises (GSEs) and shipping reproducible research software.
+\else
+Ph.D.\ Economist, Senior Examiner at the Federal Housing Finance Agency (FHFA), and Accredited Mortgage Professional (AMP) with 6+ years leading quantitative credit risk, collateral valuation, and Model Risk Management (MRM) examinations across Fannie Mae and the Federal Home Loan Bank (FHLBank) System. Published researcher and referee combining rigorous econometrics and Bayesian risk modeling with modern Python, R, and SQL data automation.
+\fi
+\par
 
-\vspace{4pt}
-\textbf{Economist}, Federal Housing Finance Agency (FHFA) \hfill \textit{July 2020 -- July 2021} \\
-\textit{Collateral \& Credit Risk Modeling Branch, Office of Credit Risk, Division of Banking Regulation}
-\begin{itemize}
-\item Supported supervisory examinations and quantitative evaluations of FHLBank collateral, counterparty, and member credit risk models.
-\end{itemize}
-
-\section*{Technical Skills}
-
-\begin{itemize}[leftmargin=0em, label={}]
-\item \textbf{Programming \& Verification:} R, Stata, SQL, Stan, Lean 4 (Mathlib / MetricsLib), \LaTeX, Git
-\item \textbf{Quantitative \& Domain:} Panel \& Causal Econometrics, Synthetic Control, Difference-in-Differences, Generalized Additive Models (GAMs), Bayesian State-Space \& VaR Modeling, Credit \& Collateral Risk Modeling, PolyPaths, GSE \& Mortgage Supervision
-\end{itemize}
-
-\section*{Certifications \& Additional Training}
-
-\begin{itemize}[leftmargin=0em, label={}]
-\item Accredited Mortgage Professional (AMP), Mortgage Bankers Association (2026)
-\item Financial Analysis of Insurance Companies, New York Institute of Finance (2021)
-\end{itemize}
-
-\section*{Selected Research \& Open-Source Projects}
-
-\subsection*{Peer-Reviewed Journal Articles}
-\begin{itemize}[leftmargin=0em, label={}]
-\item ``The Impact of Federal Policy Implementation Frictions on Commercial Real Estate Market Dynamics'' \textit{with William M. Doerner and Michael J. Seiler}, \textit{Journal of Real Estate Research}, forthcoming (Published online Aug.\ 2026, pp.\ 1--40). \href{https://doi.org/10.1080/08965803.2026.2722483}{DOI}
-\item ``How Relative Marginal Tax Rates Affect Establishment Entry at State Borders'' \textit{with Yulong Chen, Liyuan Ma, and Peter Orazem}, \textit{Small Business Economics}, Vol.\ 60, Issue 3, 2023, pp.\ 1081--1103.
-\item ``Do State Business Climate Indicators Explain Relative Economic Growth at State Borders?'' \textit{with Georgeanne Artz, Arthur Hall, and Peter Orazem}, \textit{Journal of Regional Science}, Vol.\ 56, No.\ 3, 2016, pp.\ 395--419.
-\end{itemize}
-
-\subsection*{Working Papers \& Formal Verification}
-\begin{itemize}[leftmargin=0em, label={}]
-\item ``Linear Hypothesis Tests over Fixed Effects with Serially Correlated Panels'' (Updated Dec.\ 2026). Public repository (\href{https://github.com/kdduncan/fixedeffects}{\tt github.com/kdduncan/fixedeffects}) featuring R Monte Carlo/empirical replication code and \textbf{complete Lean 4 formal verification} (11 files, 8,400+ lines on Mathlib/MetricsLib; unconditional machine-checked proofs of Theorems 4.1--4.2, Corollary 4.1, Lemmas A.1--A.7, and the Hall--Heyde martingale CLT with 0 \texttt{sorry}s and 0 custom axioms).
-\item ``Do Nudges Induce Safe Driving? Evidence from Dynamic Message Signs'' \textit{with Sher Afghan Asad} (Updated Dec.\ 2026).
-\item ``Structural Gravity and Nonparametric Trade Costs'' \textit{with Ward M. Reesman}, U.S. International Trade Commission Office of Economics Working Paper 2026-05-A, May 2026.
-\end{itemize}
-
-\section*{Professional Service, Honors, \& Teaching}
-
-\begin{itemize}[leftmargin=0em, label={}]
-\item \textbf{Referee Service:} \textit{Journal of Real Estate Research}, \textit{Journal of Housing Economics}
-\item \textbf{Honors \& Grants:} FHFA Research Development Detail; Wayne W. Gross Graduate Fellowship (2015); ISU LAS Computation Advisory Committee Grant (\$25,908.92, co-PI, 2015); Omicron Delta Epsilon (2010)
-\item \textbf{Selected Presentations:} Urban Economics Association (2022), ITEA (2021), NARSC / FHFA / U.S. Census Bureau CES (2020), Midwest Economics Association (2014, 2016, 2019), Southern Economics Association (2015)
-\item \textbf{Teaching:} Adjunct Instructor, Des Moines Area Community College (2018); Teaching Assistant, Iowa State University (2013--2015)
-\end{itemize}
+\iftechfocus
+  \SectionProjects
+  \SectionSkills
+  \SectionExperience
+  \SectionResearchService
+  \SectionCredsEd
+\else
+  \SectionExperience
+  \clearpage
+  \SectionSkills
+  \SectionProjects
+  \SectionCredsEd
+  \SectionResearchService
+\fi
 
 \end{document}
